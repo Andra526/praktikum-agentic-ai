@@ -52,6 +52,14 @@ def list_my_loans(nim: str) -> list[dict]:
 
 
 @mcp.tool()
+def get_room_detail(room_id: str) -> dict:
+    """Nama, lantai, kapasitas, dan fasilitas satu ruang rapat."""
+    rid = room_id.strip().upper()
+    room = next((r for r in library_service.list_rooms() if r["room_id"] == rid), None)
+    return room or {"error": f"Ruang {room_id} tidak ditemukan."}
+
+
+@mcp.tool()
 def check_room_availability(booking_date: str, start_hour: int, end_hour: int, attendees: int = 1, room_id: str = "") -> dict:
     """Cek ketersediaan ruang rapat serta sarankan ruang atau jam alternatif bila bentrok."""
     return library_service.check_room_availability(

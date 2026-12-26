@@ -16,6 +16,7 @@ from app.agent.schemas import (
     MyLoansInput,
     PolicySearchInput,
     RenewLoanInput,
+    RoomDetailInput,
     SearchBooksInput,
 )
 from app.agent.state import AgentState
@@ -64,6 +65,14 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
             "name": "renew_book_loan",
             "description": "Perpanjang masa pinjam buku aktif sebanyak 1 kali (7 hari).",
             "parameters": RenewLoanInput.model_json_schema(),
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_room_detail",
+            "description": "Ambil nama, lantai, kapasitas, dan fasilitas satu ruang rapat berdasarkan kode ruang.",
+            "parameters": RoomDetailInput.model_json_schema(),
         },
     },
     {
@@ -211,6 +220,12 @@ def _dispatch_tool(
             # Pakai NIM pengguna aktif, bukan NIM dari LLM, agar pinjaman orang lain tidak bocor.
             loans = library_service.list_loans(nim=state["nim"])
             result = {"loans": [l for l in loans if l["status"] == "ACTIVE"]}
+
+        elif name == "get_room_detail":
+            args = RoomDetailInput.model_validate(parsed_json)
+            room_id = args.room_id.strip().upper()
+            room = next((r for r in library_service.list_rooms() if r["room_id"] == room_id), None)
+            result = room or {"error": f"Ruang {args.room_id} tidak ditemukan."}
 
         elif name == "renew_book_loan":
             args = RenewLoanInput.model_validate(parsed_json)
