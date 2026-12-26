@@ -3,10 +3,10 @@
 **Nama:** Andra Setya Ramadhani  **NIM:** 24090003  **Kelas:** 5D
 **Mata kuliah:** Machine Learning (3 SKS), D4 Teknik Informatika, Universitas Harkat Negeri
 
-> **Penggunaan asisten AI:** kode latihan dan draf laporan ini dibantu Claude (Anthropic).
+> **Penggunaan asisten AI:** 
 > Kode sumber dasar: https://github.com/kucingcoder/Agentic-AI
 
-> **Model yang digunakan:** `openai/gpt-oss-120b` melalui Groq (bukan DeepSeek SumoPod) karena tidak memiliki saldo SumoPod.
+> **Model yang digunakan:** `openai/gpt-oss-120b` melalui Groq (bukan DeepSeek SumoPod) karena tidak memiliki saldo SumoPod jadi cari yang free hihi.
 
 Screenshot ada di folder `screenshot/`.
 
