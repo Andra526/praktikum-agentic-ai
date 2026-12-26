@@ -46,6 +46,12 @@ def renew_book_loan(loan_id: str) -> dict:
 
 
 @mcp.tool()
+def list_my_loans(nim: str) -> list[dict]:
+    """Tampilkan daftar buku yang sedang dipinjam."""
+    return [l for l in library_service.list_loans(nim=nim) if l["status"] == "ACTIVE"]
+
+
+@mcp.tool()
 def check_room_availability(booking_date: str, start_hour: int, end_hour: int, attendees: int = 1, room_id: str = "") -> dict:
     """Cek ketersediaan ruang rapat serta sarankan ruang atau jam alternatif bila bentrok."""
     return library_service.check_room_availability(
