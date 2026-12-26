@@ -208,7 +208,8 @@ def _dispatch_tool(
 
         elif name == "list_my_loans":
             args = MyLoansInput.model_validate(parsed_json)
-            loans = library_service.list_loans(nim=args.nim)
+            # Pakai NIM pengguna aktif, bukan NIM dari LLM, agar pinjaman orang lain tidak bocor.
+            loans = library_service.list_loans(nim=state["nim"])
             result = {"loans": [l for l in loans if l["status"] == "ACTIVE"]}
 
         elif name == "renew_book_loan":
